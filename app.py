@@ -447,6 +447,9 @@ def main():
     if 'demo_rooms' not in st.session_state:
         st.session_state.demo_rooms = create_demo_rooms()
     
+    # Ensure demo rooms are always available
+    ensure_demo_rooms_exist()
+    
     # Sidebar
     with st.sidebar:
         st.header("🎮 Quick Actions")
