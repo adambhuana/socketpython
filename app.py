@@ -392,7 +392,6 @@ def main():
             
             # Share room
             st.subheader("📤 Share Server Room")
-            current_url = st.experimental_get_query_params()
             base_url = "https://yourdomain.streamlit.app"  # Replace with your actual URL
             room_url = f"{base_url}?room={server_info['server_id']}"
             st.code(f"Room ID: {server_info['server_id']}")
@@ -821,9 +820,9 @@ Developed with ❤️ for learning socket programming concepts
         - [Streamlit Docs](https://docs.streamlit.io) - Learn more about Streamlit
         """)
     
-    # Auto-refresh
+    # Auto-refresh for real-time updates
     if st.session_state.auto_refresh:
-        time.sleep(3)
+        time.sleep(2)  # Refresh every 2 seconds for better real-time experience
         st.rerun()
 
 if __name__ == "__main__":
